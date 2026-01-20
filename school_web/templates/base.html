@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>{% block title %}Harrison High School{% endblock %}</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<header id="header">
+		<div class="container">
+			<a href="{% url 'nisa_pages:indexpage' %}" id="logo">
+				<img src="{% static 'images/logo.png' %}" alt="School Logo" height="40">
+			</a>
+
+			<nav id="menu">
+				<ul>
+					<li><a href="{% url 'nisa_pages:indexpage' %}">Home</a></li>
+                    <li><a href="{% url 'nisa_pages:eventspage' %}">Courses</a></li>
+                </ul>
+                <ul>
+					<li><a href="{% url 'nisa_pages:eventspage' %}">Events</a></li>
+					<li><a href="#fancy" class="get-contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- PAGE CONTENT -->
+	{% block content %}{% endblock %}
+
+	<!-- FOOTER -->
+	<footer id="footer">
+		<div class="container">
+			<p class="copy">
+				© {% now "Y" %} Harrison High School. All rights reserved.
+			</p>
+		</div>
+	</footer>
+
+	<!-- SCRIPTS -->
+	<script src="{% static 'js/jquery-1.11.1.min.js' %}"></script>
+	<script src="{% static 'js/plugins.js' %}"></script>
+	<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
